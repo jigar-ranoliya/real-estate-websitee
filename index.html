@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ranoliya | Homes shaped by land and light</title>
+<meta name="description" content="Explore every Ranoliya home in real-time 3D: walk through it, lift off the roof, change the light and book a visit.">
+<meta name="theme-color" content="#e3d2bd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232c3328'/%3E%3Cpath d='M7 25V15a9 9 0 0 1 18 0v10h-5V15a4 4 0 0 0-8 0v10z' fill='%23e3d2bd'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#contact">Skip to enquiry form</a>
+<div id="loader"><span>Ranoliya</span></div>
+<div id="bg"></div>
+<div id="ghosts" aria-hidden="true"></div>
+<canvas id="gl" aria-label="Real-time 3D model of Ranoliya homes"></canvas>
+
+<header id="top">
+  <a class="brand" href="#hero"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28V15a11 11 0 0 1 22 0v13h-6V15a5 5 0 0 0-10 0v13z"/></svg><span>Ranoliya</span></a>
+  <p class="chapter" aria-live="off"><b id="chapName">Arrival</b><span id="pct">0%</span></p>
+  <nav id="nav"><a href="#idea">About</a><a href="#collection">Homes</a><a href="#walk">Walkthrough</a><a href="#anatomy">Our approach</a><a href="#contact">Contact</a></nav>
+  <button class="btn small" data-explore="villa">Explore in 3D</button>
+  <button id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <i id="bar"></i>
+</header>
+
+<main>
+  <section id="hero" data-name="Arrival" style="--h:220">
+    <div class="pin">
+      <h1 class="sr">Beyond ordinary. Homes by Ranoliya.</h1>
+      <p class="ordinary" aria-hidden="true">ordinary</p>
+      <div class="heroFoot"><p>Homes shaped by the land they stand on. Scroll to watch one being made, or take the model and turn it yourself.</p>
+      <button class="btn" data-explore="villa">Explore the house in 3D</button></div>
+    </div>
+  </section>
+
+  <section id="idea" data-name="From drawing to home" style="--h:480">
+    <div class="pin">
+      <div class="ideaText show" data-r=".02,.76">
+        <h2>Every extraordinary space begins with an <em>idea.</em></h2>
+        <ol class="stages"><li data-r="0,.26">Imagine</li><li data-r=".26,.5">Design</li><li data-r=".5,1">Realise</li></ol>
+        <div class="stageCopy">
+          <p class="show" data-r="0,.26">First, only lines. We draw the trees that are already there, then the house around them.</p>
+          <p class="show" data-r=".26,.5">The drawing becomes a white model. Proportion, shade and view are settled before any finish is picked.</p>
+          <p class="show" data-r=".5,1">Stone, timber, planting and water arrive last, each chosen to look better after ten monsoons.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="collection" data-name="The collection" style="--h:760">
+    <div class="pin">
+      <p class="mapNote show" data-r=".07,.17">Four addresses, one landscape. Keep scrolling to fly between them.</p>
+      <div id="projects"></div>
+    </div>
+  </section>
+
+  <section id="curtainA" class="curtain sand" data-name="Step inside" style="--h:150"><h2>Enough of the outside.<br><em>Come in.</em></h2></section>
+
+  <section id="walk" data-name="The walkthrough" style="--h:900">
+    <div class="pin">
+      <h2 class="archL show" data-r="0,.13">Life<br>looks<br>different</h2><p class="archR show" data-r="0,.13">from<br><em>here</em></p>
+      <h2 class="scene show" data-r=".24,.4">Morning comes in through the stone.</h2>
+      <h2 class="scene show" data-r=".5,.64">Where the day goes <em>quiet.</em></h2>
+      <h2 class="scene show" data-r=".76,.9">And the garden carries on.</h2>
+    </div>
+  </section>
+
+  <section id="curtainB" class="curtain night" data-name="Taken apart" style="--h:150"><h2>Now see how it <em>holds together.</em></h2></section>
+
+  <section id="anatomy" data-name="The anatomy" style="--h:520">
+    <div class="pin">
+      <h2 class="corner show" data-r=".04,.82">The anatomy<br><em>of good building</em></h2>
+      <div id="layers" class="show" data-r=".14,.82"></div>
+    </div>
+  </section>
+
+  <section id="journey" data-name="The journey home" style="--h:520">
+    <div class="pin">
+      <h2 class="corner show" data-r=".1,1">The journey<br><em>home</em></h2>
+      <div id="steps" class="show" data-r=".16,1"></div>
+      <div id="spots"></div>
+      <div id="roomCard" role="status"></div>
+    </div>
+  </section>
+
+  <section id="statement" data-name="How it feels" style="--h:320">
+    <div class="pin"><p class="sr">Quiet, calm and close to nature.</p>
+      <div class="run a" aria-hidden="true">Quiet, calm</div><div class="run b" aria-hidden="true">and close to nature</div>
+      <p class="under">We build few homes a year, so that each one gets a proper garden, proper shade and our full attention.</p></div>
+  </section>
+
+  <section id="portal" data-name="After dark" style="--h:260"><div class="pin"><div class="frame"></div><i class="sconce l"></i><i class="sconce r"></i></div></section>
+
+  <section id="contact" data-name="Your next chapter">
+    <div class="contactGrid">
+      <h2>Your next <em>chapter</em> is waiting.</h2>
+      <form id="form" novalidate>
+        <h3>Plan a visit</h3>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Home<select name="project" id="projSel"></select></label>
+        <label class="wide">Message<textarea name="message" rows="2" placeholder="Preferred day, questions, plot size"></textarea></label>
+        <p id="formMsg" role="status"></p>
+        <button class="btn" type="submit">Request a visit</button>
+      </form>
+    </div>
+    <footer>
+      <div class="cols">
+        <p>Ranoliya designs and builds homes, clusters and towers shaped by land, light and the people who live in them.</p>
+        <ul><li><a href="#idea">About</a></li><li><a href="#collection">Homes</a></li><li><a href="#walk">Walkthrough</a></li><li><a href="#journey">Buying journey</a></li></ul>
+        <ul id="reach"></ul>
+      </div>
+      <div class="giant" aria-hidden="true">Ranoliya</div>
+      <small>© <span id="yr"></span> Ranoliya. Images are real-time 3D illustrations; final homes may vary.</small>
+    </footer>
+  </section>
+</main>
+
+<div id="explorer" role="dialog" aria-modal="true" aria-label="3D explorer" hidden>
+  <div class="exTop"><div id="exTabs" role="tablist"></div><button id="exClose" class="btn small">Close</button></div>
+  <p id="exHint">Drag to turn. Scroll or pinch to zoom.</p>
+  <div class="exPanel">
+    <h3 id="exName"></h3><p id="exType"></p>
+    <fieldset><legend>View</legend><div class="seg" id="exMode"><button data-m="real" class="on">Finished</button><button data-m="clay">Clay</button><button data-m="draw">Drawing</button></div></fieldset>
+    <label>Time of day<output id="oTime">Midday</output><input type="range" id="rTime" min="0" max="2" step=".01" value="0"></label>
+    <label>Lift floors apart<output id="oExp">0%</output><input type="range" id="rExp" min="0" max="1" step=".01" value="0"></label>
+    <label>Slice from the top<output id="oCut">Full height</output><input type="range" id="rCut" min="0" max="1" step=".005" value="0"></label>
+    <fieldset><legend>Timber finish</legend><div class="sw" id="exSw"></div></fieldset>
+    <label class="chk"><input type="checkbox" id="exSpin" checked> Turn slowly</label>
+  </div>
+</div>
+<noscript>This site needs JavaScript for its 3D homes. Write to hello@example.com to plan a visit.</noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
